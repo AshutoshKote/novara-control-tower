@@ -1,0 +1,41 @@
+import { answer, drivers } from "@/lib/data";
+
+// Waterfall from the Q3 average to October, built from the driver rows so the bars always add up.
+export default function Waterfall() {
+  const base = 22, top = 54, bottom = 230, pxPerPt = 40;
+  const Y = (v: number) => bottom - (v - base) * pxPerPt;
+  const bars: { label: string; from: number; to: number; kind: "total" | "neg" | "end"; text: string }[] = [];
+  let level = answer.compareValue;
+  bars.push({ label: "Q3 average", from: base, to: level, kind: "total", text: `${level.toFixed(1)}%` });
+  for (const d of drivers) {
+    bars.push({ label: d.name, from: level + d.impact, to: level, kind: "neg", text: d.impact.toFixed(1).replace("-", "−") });
+    level = Math.round((level + d.impact) * 10) / 10;
+  }
+  bars.push({ label: "October", from: base, to: level, kind: "end", text: `${level.toFixed(1)}%` });
+  const negFills = ["#c2550f", "#e08a4f", "#edb48a"];
+  let n = 0;
+  return (
+    <figure style={{ margin: 0, flex: "3 1 480px", minWidth: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+      <svg viewBox="0 0 640 282" role="img" aria-label={`Waterfall: Q3 average ${answer.compareValue} percent, ${drivers.map((d) => `${d.name} ${d.impact} points`).join(", ")}, October ${level} percent`} style={{ width: "100%", height: "auto" }}>
+        {bars.map((b, i) => {
+          const x = 40 + i * 124;
+          const y = Y(b.to);
+          const h = Math.max(Y(b.from) - y, 3);
+          const fill = b.kind === "total" ? "#9fb8a6" : b.kind === "end" ? "#14532d" : negFills[n++ % 3];
+          const next = bars[i + 1];
+          return (
+            <g key={b.label}>
+              <rect x={x} y={y} width="84" height={h} rx="4" fill={fill} />
+              {next && <line x1={x + 84} y1={b.kind === "neg" ? Y(b.from) : y} x2={x + 124} y2={b.kind === "neg" ? Y(b.from) : y} stroke="#9aa39a" strokeDasharray="3 3" />}
+              <text x={x + 42} y={y - 10} textAnchor="middle" fontSize="14" fontWeight="700" fill={b.kind === "neg" ? "#8a3a05" : "#14181f"}>{b.text}</text>
+              <text x={x + 42} y="250" textAnchor="middle" fontSize="12" fill="#3f4651">{b.label}</text>
+            </g>
+          );
+        })}
+        <line x1="30" y1={bottom} x2="630" y2={bottom} stroke="#d5dad3" />
+        <text x="30" y="274" fontSize="11.5" fill="#5b6370">Gross margin %, axis starts at 22%</text>
+      </svg>
+      <figcaption className="muted">Drivers add up to the full −2.1 pts change · Novara Supply</figcaption>
+    </figure>
+  );
+}
