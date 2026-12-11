@@ -35,7 +35,7 @@ export default async function AnswerPage({ searchParams }: { searchParams: Promi
             chipsLabel="Ask next"
             chips={[
               { label: "Why?", href: "/why", primary: true },
-              { label: "Which stores were hit hardest?", href: "/why" },
+              { label: "What are my NZ managers saying?", href: "/escalations" },
               { label: "Compare with Australia", href: "/compare" },
             ]}
           />

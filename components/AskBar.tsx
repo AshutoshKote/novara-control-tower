@@ -50,8 +50,8 @@ export default function AskBar({
       </div>
       {miss && (
         <div className="inline-msg" role="status">
-          I don&apos;t have that data in this demo yet. In the pilot, on your real SAP and POS data, that&apos;s
-          the kind of question Novara would answer. Try the NZ fresh produce margin question.
+          I don&apos;t have that data yet. In the proof of concept, on your SAP and POS data, I could.
+          The closest I can answer now is NZ Fresh Produce margin, its drivers, and the Auckland cold-chain incident.
         </div>
       )}
       {chips.length > 0 && (

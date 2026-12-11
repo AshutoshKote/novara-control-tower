@@ -1,11 +1,8 @@
 import Link from "next/link";
 import AskBar from "@/components/AskBar";
-import { asOfLabel, kpis, flags, brief, demoQuestion } from "@/lib/data";
-
-export const dynamic = "force-dynamic";
+import { asOf, kpis, flags, brief, demoQuestion } from "@/lib/data";
 
 export default function MorningBrief() {
-  const asOf = asOfLabel();
   return (
     <>
       <header style={{ display: "flex", flexDirection: "column", gap: 6 }}>

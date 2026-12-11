@@ -46,8 +46,8 @@ export default async function WhyPage({ searchParams }: { searchParams: Promise<
           chipsLabel="Ask next"
           chips={[
             { label: "What are my NZ managers saying?", href: "/escalations", primary: true },
-            { label: "Which Auckland stores lost the most?", href: "/escalations" },
-            { label: "Is the DC back to normal?", href: "/escalations" },
+            { label: "Compare across markets", href: "/compare" },
+            { label: "Back to the margin number", href: "/answer" },
           ]}
         />
       </article>

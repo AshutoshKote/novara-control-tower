@@ -1,19 +1,9 @@
 // Synthetic demo data for the NOVARA pitch prototype.
 // Every figure here is planted to match the PRD-lite (D2). Nothing is real FreshChoice data.
 
-// Reads the current date in Melbourne time so the brief feels live on demo day.
-// The underlying figures stay fixed to the October close.
-export function asOfLabel(now: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat("en-AU", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Australia/Melbourne",
-  }).formatToParts(now);
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-  return `${get("weekday")} ${get("day")} ${get("month")} ${get("year")} · data as of 06:00 AEDT`;
-}
+// Fixed to the morning after the October close, so "last month" always means October
+// and the escalations window (14 Oct – 2 Nov) stays coherent.
+export const asOf = "Monday 2 November 2026 · data as of 06:00 AEDT";
 
 export const kpis = [
   { label: "Net sales", value: "US$201.4M", delta: "▲ 1.8% vs Sep", tone: "up" },
@@ -164,14 +154,23 @@ export const themes = [
         text: "Two produce staff short on Saturdays. Rotation and markdowns are slipping.",
         meta: "Store manager, Hamilton · Teams · 25 Oct",
       },
+      {
+        text: "Weekend cover in fresh is still a gap. We're relying on overtime to keep the department stocked.",
+        meta: "Regional ops lead, NZ North · Email · 28 Oct",
+      },
     ],
   },
 ];
 
 // Routes a free-text question to a demo screen. Deterministic on purpose:
 // the numbers always come from the data above, never from the LLM.
+// Categories the demo has no data for. If a question names one, decline outright —
+// the only category we hold is Fresh Produce, so answering anything else would invent a number.
+const offCategory = /(dairy|milk|cheese|yogurt|yoghurt|meat|beef|pork|lamb|poultry|chicken|seafood|fish|bakery|bread|baked|deli|frozen|grocery|liquor|alcohol|wine|beer|beverage|household|pantry|pharmacy|cosmetic)/;
+
 export function routeQuestion(q: string): "/answer" | "/why" | "/escalations" | "/compare" | null {
   const s = q.toLowerCase();
+  if (offCategory.test(s)) return null;
   if (/(saying|escalat|manager|issue|complain|teams|email)/.test(s)) return "/escalations";
   if (/\bwhy\b|driver|cause|hit hardest|stores/.test(s)) return "/why";
   if (/(compare|comparison|behind plan|which market|across markets|cross.market|by market|australia|singapore)/.test(s)) return "/compare";
