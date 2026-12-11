@@ -80,7 +80,7 @@ export const markets = {
     { market: "Singapore", oct: 27.1, q3: 26.8, verdict: "Ahead", tone: "up" },
   ],
   headline:
-    "New Zealand is the only market behind this month. Fresh Produce margin fell 2.1 points to 24.3%, while Australia held flat at 25.6% and Singapore improved to 27.1%. The group dip traces almost entirely to NZ.",
+    "New Zealand is the only market behind in October. Fresh Produce margin fell 2.1 points to 24.3%, while Australia held flat at 25.6% and Singapore improved to 27.1%. The group dip traces almost entirely to NZ.",
 } as const;
 
 export const drivers = [
@@ -172,7 +172,7 @@ export function routeQuestion(q: string): "/answer" | "/why" | "/escalations" | 
   const s = q.toLowerCase();
   if (offCategory.test(s)) return null;
   if (/(saying|escalat|manager|issue|complain|teams|email)/.test(s)) return "/escalations";
-  if (/\bwhy\b|driver|cause|hit hardest|stores/.test(s)) return "/why";
+  if (/\bwhy\b|driver|cause/.test(s)) return "/why";
   if (/(compare|comparison|behind plan|which market|across markets|cross.market|by market|australia|singapore)/.test(s)) return "/compare";
   if (/(margin|fresh produce|produce|new zealand|\bnz\b)/.test(s)) return "/answer";
   return null;
