@@ -13,7 +13,7 @@ export default function MorningBrief() {
       <AskBar
         chips={[
           { label: demoQuestion, href: "/answer" },
-          { label: "Which market is behind plan last month?", href: "/compare" },
+          { label: "Which market was behind plan last month?", href: "/compare" },
           { label: "Top issues my regional managers raised this week", href: "/escalations" },
         ]}
       />
