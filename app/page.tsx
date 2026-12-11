@@ -50,7 +50,7 @@ export default function MorningBrief() {
             return "href" in f ? (
               <Link key={f.title} href={`${f.href}?q=${encodeURIComponent(demoQuestion)}`} className={`flag ${f.tone}`}>
                 {inner}
-                <div style={{ flex: "none", fontSize: 13, fontWeight: 600, color: "var(--brand)" }}>Investigate →</div>
+                <div style={{ flex: "none", fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>Investigate →</div>
               </Link>
             ) : (
               <div key={f.title} className={`flag ${f.tone}`}>{inner}</div>

@@ -15,9 +15,9 @@ export default function Compare() {
         return (
           <div key={r.market} style={{ display: "grid", gridTemplateColumns: "140px 1fr 180px", gap: 14, alignItems: "center" }}>
             <div style={{ fontSize: 14, fontWeight: 600, minWidth: 0 }}>{r.market}</div>
-            <div style={{ position: "relative", height: 28, background: "#eef0ec", borderRadius: 6 }}>
+            <div style={{ position: "relative", height: 28, background: "var(--chart-track)", borderRadius: 6 }}>
               <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: pct(r.oct), background: fill(r.tone), borderRadius: 6 }} />
-              <div style={{ position: "absolute", left: pct(r.q3), top: -4, bottom: -4, width: 2, background: "#5b6370" }} title={`Q3 avg ${r.q3}%`} aria-hidden="true" />
+              <div style={{ position: "absolute", left: pct(r.q3), top: -4, bottom: -4, width: 2, background: "var(--muted)" }} title={`Q3 avg ${r.q3}%`} aria-hidden="true" />
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
               <span style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", fontVariantNumeric: "tabular-nums" }}>{r.oct.toFixed(1)}%</span>

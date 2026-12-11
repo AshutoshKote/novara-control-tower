@@ -24,19 +24,19 @@ export default function Waterfall() {
           const x = 40 + i * 124;
           const y = Y(b.to);
           const h = Math.max(Y(b.from) - y, 3);
-          const fill = b.kind === "total" ? "#9fb8a6" : b.kind === "end" ? "#14532d" : b.kind === "residual" ? "#c7cdc6" : negFills[n++ % 3];
+          const fill = b.kind === "total" ? "#9fb8a6" : b.kind === "end" ? "var(--chart-line)" : b.kind === "residual" ? "var(--chart-residual)" : negFills[n++ % 3];
           const next = bars[i + 1];
           return (
             <g key={b.label}>
               <rect x={x} y={y} width="84" height={h} rx="4" fill={fill} />
               {next && <line x1={x + 84} y1={b.kind === "neg" ? Y(b.from) : y} x2={x + 124} y2={b.kind === "neg" ? Y(b.from) : y} stroke="#9aa39a" strokeDasharray="3 3" />}
-              <text x={x + 42} y={y - 10} textAnchor="middle" fontSize="14" fontWeight="700" fill={b.kind === "neg" ? "#8a3a05" : "#14181f"}>{b.text}</text>
-              <text x={x + 42} y="250" textAnchor="middle" fontSize="12" fill="#3f4651">{b.label}</text>
+              <text x={x + 42} y={y - 10} textAnchor="middle" fontSize="14" fontWeight="700" fill={b.kind === "neg" ? "var(--warn)" : "var(--ink)"}>{b.text}</text>
+              <text x={x + 42} y="250" textAnchor="middle" fontSize="12" fill="var(--soft)">{b.label}</text>
             </g>
           );
         })}
-        <line x1="30" y1={bottom} x2="750" y2={bottom} stroke="#d5dad3" />
-        <text x="30" y="274" fontSize="11.5" fill="#5b6370">Gross margin %, axis starts at 22%</text>
+        <line x1="30" y1={bottom} x2="750" y2={bottom} stroke="var(--chart-axis)" />
+        <text x="30" y="274" fontSize="11.5" fill="var(--muted)">Gross margin %, axis starts at 22%</text>
       </svg>
       <figcaption className="muted">Named drivers fully explain the −2.1 pts change — residual {residual.toFixed(1).replace("-", "−")} · Novara Supply</figcaption>
     </figure>
